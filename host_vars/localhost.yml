@@ -9,6 +9,7 @@ base_packages:
   - python3-venv
 
 packaging_packages:
+  - build-essential
   - devscripts
   - debhelper
   - dh-make
