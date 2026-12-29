@@ -11,7 +11,7 @@
     uris: "https://ppa.launchpadcontent.net/{{ launchpad_username }}/ppa/ubuntu"
     suites: "{{ ansible_facts['distribution_release'] }}"
     components: main
-    signed_by: 4145306C8F2EBE77F8CAFA69A25BA14B497C1DA0
+    signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x4145306C8F2EBE77F8CAFA69A25BA14B497C1DA0
     state: present
   when: launchpad_ppa | length > 0
 
