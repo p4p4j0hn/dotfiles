@@ -78,7 +78,6 @@
     - { name: init.defaultBranch, value: main }
     - { name: push.autoSetupRemote, value: "true" }
     - { name: submodule.recurse, value: "true" }
-    - { name: safe.directory, value: /usr/local/src/schmidthaus }
   become: false
 
 - name: GPG configuration (home-manager programs.gpg)
