@@ -11,5 +11,5 @@ deb_email: "john@schmidthaus.rocks"
 # Launchpad / dput target. Set launchpad_ppa to e.g. "ppa:p4p4j0hn/ppa"
 # once the PPA exists; empty disables the PPA dput stanza.
 launchpad_username: "p4p4j0hn"
-launchpad_ppa: ""
+launchpad_ppa: "ppa:p4p4j0hn/ppa"
 
