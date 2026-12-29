@@ -1,0 +1,46 @@
+---
+- name: Install Debian/Ubuntu packaging tools
+  ansible.builtin.apt:
+    name:
+      - devscripts
+      - debhelper
+      - dh-make
+      - lintian
+      - sbuild
+      - mmdebstrap
+      - autopkgtest
+      - ubuntu-dev-tools
+      - quilt
+      - fakeroot
+      - dput
+      - gnupg2
+      - pinentry-curses
+      - scdaemon
+      - pcscd
+      - libccid
+    state: present
+
+- name: Configure sbuildrc
+  ansible.builtin.template:
+    src: sbuildrc.j2
+    dest: "{{ ansible_user_dir }}/.sbuildrc"
+    owner: "{{ ansible_user_id }}"
+    mode: "0644"
+  become: false
+
+- name: Configure dput
+  ansible.builtin.template:
+    src: dput.cf.j2
+    dest: "{{ ansible_user_dir }}/.dput.cf"
+    owner: "{{ ansible_user_id }}"
+    mode: "0644"
+  become: false
+
+- name: Set DEBFULLNAME and DEBEMAIL in bashrc
+  ansible.builtin.blockinfile:
+    path: "{{ ansible_user_dir }}/.bashrc"
+    marker: "# {mark} ANSIBLE MANAGED: debian identity"
+    block: |
+      export DEBFULLNAME="{{ deb_fullname }}"
+      export DEBEMAIL="{{ deb_email }}"
+  become: false

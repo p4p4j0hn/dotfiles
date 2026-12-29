@@ -1,0 +1,167 @@
+---
+# Translated from home-manager/john/{cli,dev,defiant}.nix in schmidthaus.
+# Secrets (sops), opencode-nix, hermes-agent, COSMIC theme sync, and
+# guitarix session are intentionally not translated; see README.
+
+- name: Install CLI tools (home-manager cli.nix/dev.nix packages)
+  ansible.builtin.apt:
+    name:
+      - fzf
+      - openssl
+      - ripgrep
+      - sops
+      - bat
+      - eza
+      - zoxide
+      - atuin
+      - gh
+      - direnv
+      - lazygit
+      - git-crypt
+      - actionlint
+      - jq
+      - python3
+      - ninja-build
+      - gcc
+      - lua5.4
+      - nodejs
+      - qemu-system-x86
+      - ansible
+    state: present
+
+- name: Ensure config directories exist
+  ansible.builtin.file:
+    path: "{{ ansible_user_dir }}/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - .config/git
+    - .config/gh
+    - .config/lazygit
+    - .config/ghostty
+    - .config/wireplumber/wireplumber.conf.d
+    - .gnupg
+    - .local/bin
+  become: false
+
+- name: Bash configuration (home-manager programs.bash + integrations)
+  ansible.builtin.blockinfile:
+    path: "{{ ansible_user_dir }}/.bashrc"
+    marker: "# {mark} ANSIBLE MANAGED: home-manager translation"
+    block: |
+      export PATH="$HOME/.local/bin:$PATH"
+      export HISTTIMEFORMAT="%F %T "
+      export PROMPT_COMMAND="history -a"
+      export HISTSIZE=100000
+      export HISTFILESIZE=1000000
+      export HISTCONTROL=ignoreboth
+      export HISTIGNORE="ls:bg:fg:history:pass:cd:z:exit"
+      shopt -s histappend extglob globstar checkjobs cmdhist checkwinsize
+      alias cat="bat --pager=none --style=plain"
+      alias insecssh='ssh -o "StrictHostKeyChecking=no" -o "UserKnownHostsFile=/dev/null"'
+      function gsc() {
+        if [[ -n $1 ]]; then
+          git -C $1 reset --hard HEAD
+          git -C $1 clean -xdff
+        else
+          git reset --hard HEAD
+          git clean -xdff
+        fi
+      }
+      command -v atuin >/dev/null && eval "$(atuin init bash --disable-up-arrow)"
+      command -v eza >/dev/null && alias ls="eza --group-directories-first --header --git --icons=auto"
+      command -v zoxide >/dev/null && eval "$(zoxide init bash)"
+      command -v direnv >/dev/null && eval "$(direnv hook bash)"
+  become: false
+
+- name: Global gitignore
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.config/git/gitignore"
+    mode: "0644"
+    content: |
+      .cache/
+      .vscode
+      **/*.swp
+  become: false
+
+- name: Git configuration (home-manager programs.git)
+  community.general.git_config:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    scope: global
+  loop:
+    - { name: user.name, value: "{{ deb_fullname }}" }
+    - { name: user.email, value: "{{ deb_email }}" }
+    - { name: user.signingKey, value: "1972A1A7296A2156" }
+    - { name: commit.gpgSign, value: "true" }
+    - { name: tag.gpgSign, value: "true" }
+    - { name: gpg.format, value: openpgp }
+    - { name: gpg.program, value: /usr/bin/gpg }
+    - { name: core.excludesFile, value: "{{ ansible_user_dir }}/.config/git/gitignore" }
+    - { name: init.defaultBranch, value: main }
+    - { name: push.autoSetupRemote, value: "true" }
+    - { name: submodule.recurse, value: "true" }
+    - { name: safe.directory, value: /usr/local/src/schmidthaus }
+  become: false
+
+- name: GPG configuration (home-manager programs.gpg)
+  ansible.builtin.copy:
+    src: gpg.conf
+    dest: "{{ ansible_user_dir }}/.gnupg/gpg.conf"
+    mode: "0600"
+  become: false
+
+- name: scdaemon configuration
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.gnupg/scdaemon.conf"
+    mode: "0600"
+    content: |
+      disable-ccid
+  become: false
+
+- name: GitHub CLI configuration
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.config/gh/config.yml"
+    mode: "0644"
+    content: |
+      git_protocol: ssh
+      hosts:
+        github.com:
+          git_protocol: ssh
+          user: p4p4j0hn
+  become: false
+
+- name: Lazygit configuration
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.config/lazygit/config.yml"
+    mode: "0644"
+    content: |
+      git:
+        autoFetch: false
+        autoRefresh: false
+        commit:
+          signOff: true
+      gui:
+        useHunkModeInStagingView: false
+  become: false
+
+- name: Ghostty configuration
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.config/ghostty/config"
+    mode: "0644"
+    content: |
+      theme = light:Adwaita,dark:Adwaita Dark
+      font-family = Hack Nerd Font Mono
+      shell-integration-features = no-cursor,ssh-env,ssh-terminfo
+      cursor-style = block
+      cursor-style-blink = true
+      keybind = ctrl+shift+r=reset
+      maximize = false
+  become: false
+
+- name: WirePlumber Dell WD19 dock rules (defiant.nix)
+  ansible.builtin.copy:
+    src: 50-wd19-dock-hifi.conf
+    dest: "{{ ansible_user_dir }}/.config/wireplumber/wireplumber.conf.d/50-wd19-dock-hifi.conf"
+    mode: "0644"
+  become: false

@@ -1,0 +1,20 @@
+---
+# Identity used for Debian changelog entries and package signing.
+deb_fullname: "John Schmidt"
+deb_email: "john@schmidthaus.rocks"
+
+# Launchpad / dput target. Set launchpad_ppa to e.g. "ppa:p4p4j0hn/ppa"
+# once the PPA exists; empty disables the PPA dput stanza.
+launchpad_username: "p4p4j0hn"
+launchpad_ppa: ""
+
+# Snaps to install on the laptop.
+laptop_snaps:
+  - name: workshop
+  - name: lxd
+  - name: snapcraft
+    classic: true
+  - name: gh
+    classic: true
+  - name: just
+    classic: true

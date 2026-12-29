@@ -1,0 +1,55 @@
+---
+# Translated from home-manager/john/desktop.nix. Packages with no apt
+# equivalent (prismlauncher, nextcloud-talk-desktop, sparrow, beeper,
+# vw-pass-sync, yubikey-touch-detector) are listed in README as manual
+# installs; beeper and virt-viewer come from your own snaps.
+# No flatpak, kleopatra, or qtpass (John, Dec 28 2026).
+- name: Install desktop packages
+  ansible.builtin.apt:
+    name:
+      - firefox
+      - gnome-tweaks
+      - chromium-browser
+      - cosign
+      - yubikey-manager
+      - bitwarden-cli
+      - popsicle
+      - wl-clipboard
+      - evolution
+      - libreoffice
+      - age-plugin-yubikey
+      - libnotify-bin
+      - pass
+      - kdeconnect
+      - nextcloud-desktop
+      - fonts-hack
+    state: present
+
+- name: Install snaps
+  community.general.snap:
+    name: "{{ item.name }}"
+    classic: "{{ item.classic | default(false) }}"
+    state: present
+  loop: "{{ laptop_snaps }}"
+
+- name: XDG user directories
+  ansible.builtin.copy:
+    dest: "{{ ansible_user_dir }}/.config/user-dirs.dirs"
+    mode: "0644"
+    content: |
+      XDG_DESKTOP_DIR="$HOME/Desktop"
+      XDG_DOCUMENTS_DIR="$HOME/Nextcloud/Documents"
+      XDG_MUSIC_DIR="$HOME/Music"
+      XDG_PICTURES_DIR="$HOME/Pictures"
+      XDG_PUBLICSHARE_DIR="$HOME/Public"
+      XDG_TEMPLATES_DIR="$HOME/Templates"
+      XDG_VIDEOS_DIR="$HOME/Videos"
+  become: false
+
+- name: Ensure user systemd directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_user_dir }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+  become: false
+

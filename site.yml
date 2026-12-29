@@ -1,0 +1,10 @@
+---
+- name: Configure laptop for Ubuntu packaging and development
+  hosts: laptop
+  become: true
+  roles:
+    - base
+    - packaging
+    - desktop
+    - workarounds
+    - dotfiles

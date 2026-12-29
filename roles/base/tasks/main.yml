@@ -1,0 +1,22 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install base tools
+  ansible.builtin.apt:
+    name:
+      - git
+      - curl
+      - wget
+      - vim
+      - tmux
+      - htop
+      - ripgrep
+      - jq
+      - build-essential
+      - ca-certificates
+      - gnupg
+      - openssh-client
+    state: present
