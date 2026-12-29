@@ -31,6 +31,7 @@
       XDG_PUBLICSHARE_DIR="$HOME/Public"
       XDG_TEMPLATES_DIR="$HOME/Templates"
       XDG_VIDEOS_DIR="$HOME/Videos"
+      XDG_PROJECTS_DIR="$HOME/src"
   become: false
 
 - name: Ensure user systemd directory exists
