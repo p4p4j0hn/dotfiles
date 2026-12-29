@@ -1,5 +1,5 @@
 ---
-- name: Configure laptop for Ubuntu packaging and development
+- name: Dotfiles
   hosts: laptop
   become: true
   roles:
