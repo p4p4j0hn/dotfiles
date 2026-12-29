@@ -36,5 +36,6 @@ laptop_snaps:
   - name: chromium
 
 snap_connections:
+  - calibre:mount-observe
   - calibre:raw-usb
   - calibre:removable-media
