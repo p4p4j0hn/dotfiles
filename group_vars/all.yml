@@ -1,4 +1,9 @@
 ---
+# The play runs with become, so facts describe root. Derive the
+# invoking user from the environment instead.
+user_name: "{{ lookup('ansible.builtin.env', 'USER') }}"
+user_home: "{{ lookup('ansible.builtin.env', 'HOME') }}"
+
 # Identity used for Debian changelog entries and package signing.
 deb_fullname: "John Schmidt"
 deb_email: "john@schmidthaus.rocks"

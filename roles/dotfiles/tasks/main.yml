@@ -31,7 +31,7 @@
 
 - name: Ensure config directories exist
   ansible.builtin.file:
-    path: "{{ ansible_user_dir }}/{{ item }}"
+    path: "{{ user_home }}/{{ item }}"
     state: directory
     mode: "0755"
   loop:
@@ -46,7 +46,7 @@
 
 - name: Bash configuration (home-manager programs.bash + integrations)
   ansible.builtin.blockinfile:
-    path: "{{ ansible_user_dir }}/.bashrc"
+    path: "{{ user_home }}/.bashrc"
     marker: "# {mark} ANSIBLE MANAGED: home-manager translation"
     block: |
       export PATH="$HOME/.local/bin:$PATH"
@@ -76,7 +76,7 @@
 
 - name: Global gitignore
   ansible.builtin.copy:
-    dest: "{{ ansible_user_dir }}/.config/git/gitignore"
+    dest: "{{ user_home }}/.config/git/gitignore"
     mode: "0644"
     content: |
       .cache/
@@ -97,7 +97,7 @@
     - { name: tag.gpgSign, value: "true" }
     - { name: gpg.format, value: openpgp }
     - { name: gpg.program, value: /usr/bin/gpg }
-    - { name: core.excludesFile, value: "{{ ansible_user_dir }}/.config/git/gitignore" }
+    - { name: core.excludesFile, value: "{{ user_home }}/.config/git/gitignore" }
     - { name: init.defaultBranch, value: main }
     - { name: push.autoSetupRemote, value: "true" }
     - { name: submodule.recurse, value: "true" }
@@ -107,13 +107,13 @@
 - name: GPG configuration (home-manager programs.gpg)
   ansible.builtin.copy:
     src: gpg.conf
-    dest: "{{ ansible_user_dir }}/.gnupg/gpg.conf"
+    dest: "{{ user_home }}/.gnupg/gpg.conf"
     mode: "0600"
   become: false
 
 - name: scdaemon configuration
   ansible.builtin.copy:
-    dest: "{{ ansible_user_dir }}/.gnupg/scdaemon.conf"
+    dest: "{{ user_home }}/.gnupg/scdaemon.conf"
     mode: "0600"
     content: |
       disable-ccid
@@ -121,7 +121,7 @@
 
 - name: GitHub CLI configuration
   ansible.builtin.copy:
-    dest: "{{ ansible_user_dir }}/.config/gh/config.yml"
+    dest: "{{ user_home }}/.config/gh/config.yml"
     mode: "0644"
     content: |
       git_protocol: ssh
@@ -133,7 +133,7 @@
 
 - name: Lazygit configuration
   ansible.builtin.copy:
-    dest: "{{ ansible_user_dir }}/.config/lazygit/config.yml"
+    dest: "{{ user_home }}/.config/lazygit/config.yml"
     mode: "0644"
     content: |
       git:
@@ -147,7 +147,7 @@
 
 - name: Ghostty configuration
   ansible.builtin.copy:
-    dest: "{{ ansible_user_dir }}/.config/ghostty/config"
+    dest: "{{ user_home }}/.config/ghostty/config"
     mode: "0644"
     content: |
       theme = light:Adwaita,dark:Adwaita Dark
@@ -162,6 +162,6 @@
 - name: WirePlumber Dell WD19 dock rules (defiant.nix)
   ansible.builtin.copy:
     src: 50-wd19-dock-hifi.conf
-    dest: "{{ ansible_user_dir }}/.config/wireplumber/wireplumber.conf.d/50-wd19-dock-hifi.conf"
+    dest: "{{ user_home }}/.config/wireplumber/wireplumber.conf.d/50-wd19-dock-hifi.conf"
     mode: "0644"
   become: false

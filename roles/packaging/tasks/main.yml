@@ -23,14 +23,14 @@
 - name: Configure sbuildrc
   ansible.builtin.template:
     src: sbuildrc.j2
-    dest: "{{ ansible_user_dir }}/.sbuildrc"
-    owner: "{{ ansible_user_id }}"
+    dest: "{{ user_home }}/.sbuildrc"
+    owner: "{{ user_name }}"
     mode: "0644"
   become: false
 
 - name: Set DEBFULLNAME and DEBEMAIL in bashrc
   ansible.builtin.blockinfile:
-    path: "{{ ansible_user_dir }}/.bashrc"
+    path: "{{ user_home }}/.bashrc"
     marker: "# {mark} ANSIBLE MANAGED: debian identity"
     block: |
       export DEBFULLNAME="{{ deb_fullname }}"
