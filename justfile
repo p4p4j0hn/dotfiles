@@ -4,7 +4,7 @@ default:
 # Create the venv and install ansible plus galaxy content
 setup:
     python3 -m venv .venv
-    .venv/bin/pip install --upgrade pip ansible==12.1.0
+    .venv/bin/pip install --upgrade pip ansible==15.1.0
     .venv/bin/ansible-galaxy collection install -r requirements.yml -p galaxy_collections
     .venv/bin/ansible-galaxy role install -r requirements.yml -p galaxy_roles
 
