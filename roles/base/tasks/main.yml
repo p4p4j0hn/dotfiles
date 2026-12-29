@@ -5,8 +5,12 @@
     cache_valid_time: 3600
 
 - name: Add personal Launchpad PPA
-  ansible.builtin.apt_repository:
-    repo: "{{ launchpad_ppa }}"
+  ansible.builtin.deb822_repository:
+    name: p4p4j0hn-ppa
+    types: deb
+    uris: "https://ppa.launchpadcontent.net/{{ launchpad_username }}/ppa/ubuntu"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
     state: present
   when: launchpad_ppa | length > 0
 
