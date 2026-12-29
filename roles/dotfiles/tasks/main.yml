@@ -14,8 +14,14 @@
     - .config/lazygit
     - .config/ghostty
     - .config/wireplumber/wireplumber.conf.d
-    - .gnupg
     - .local/bin
+  become: false
+
+- name: GnuPG directory
+  ansible.builtin.file:
+    path: "{{ user_home }}/.gnupg"
+    state: directory
+    mode: "0700"
   become: false
 
 - name: Bash configuration (home-manager programs.bash + integrations)
@@ -31,7 +37,7 @@
       export HISTCONTROL=ignoreboth
       export HISTIGNORE="ls:bg:fg:history:pass:cd:z:exit"
       shopt -s histappend extglob globstar checkjobs cmdhist checkwinsize
-      alias cat="bat --pager=none --style=plain"
+      command -v bat >/dev/null && alias cat="bat --pager=none --style=plain"
       alias insecssh='ssh -o "StrictHostKeyChecking=no" -o "UserKnownHostsFile=/dev/null"'
       function gsc() {
         if [[ -n $1 ]]; then
