@@ -9,6 +9,10 @@
   ansible.builtin.apt:
     name:
       - virt-viewer
+      - evolution
+      - keyd
+      - nextcloud-desktop
+      - vim
     state: present
     install_recommends: false
 
@@ -33,3 +37,16 @@
     mode: "0755"
   become: false
 
+
+- name: keyd configuration
+  ansible.builtin.template:
+    src: keyd-default.conf.j2
+    dest: /etc/keyd/default.conf
+    mode: "0644"
+  notify: Restart keyd
+
+- name: Enable keyd service
+  ansible.builtin.systemd_service:
+    name: keyd
+    enabled: true
+    state: started
