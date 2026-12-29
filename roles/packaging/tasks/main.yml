@@ -20,4 +20,5 @@
     block: |
       export DEBFULLNAME="{{ deb_fullname }}"
       export DEBEMAIL="{{ deb_email }}"
+      export GBP_EXPORT_DIR="$HOME/build"
   become: false
