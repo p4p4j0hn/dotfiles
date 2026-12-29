@@ -9,7 +9,7 @@ remain in this repo for reference.
 
 - `base` - apt cache, common CLI tools, build-essential
 - `packaging` - devscripts, debhelper, lintian, sbuild (unshare backend),
-  ubuntu-dev-tools, dput; `~/.sbuildrc`, `~/.dput.cf`,
+  ubuntu-dev-tools, dput-ng; `~/.sbuildrc`,
   DEBFULLNAME/DEBEMAIL; builds run in sbuild's unshare backend,
   which creates isolated chroots on demand with mmdebstrap
 - `desktop` - Firefox, GNOME Tweaks, snaps (Workshop, LXD, Snapcraft,
