@@ -1,9 +1,8 @@
 # dotfiles
 
-Ansible playbook to set up my laptop (defiant, Ubuntu): general
-development, Debian/Ubuntu packaging for local builds and Launchpad,
-and dotfiles. Replaces the old vcsh/myrepos setup, whose branches
-remain in this repo for reference.
+Ansible playbook for my Ubuntu laptop: debs, snaps, and dotfiles.
+Replaces the old vcsh/myrepos setup, whose branches remain in this
+repo for reference.
 
 ## Roles
 
@@ -20,6 +19,16 @@ remain in this repo for reference.
   atuin/eza/zoxide/direnv), git with GPG signing, gpg.conf/scdaemon,
   gh, lazygit, ghostty, WirePlumber WD19 dock rules, CLI tools
 
+## Bootstrap
+
+On a fresh Ubuntu install:
+
+    curl -fsSL https://raw.githubusercontent.com/p4p4j0hn/dotfiles/main/bootstrap.sh | sh
+
+That installs git, curl, and python3-venv from apt, just from snap,
+clones this repo to `~/src/dotfiles`, and runs `just setup` and
+`just apply`. Re-running it pulls and re-applies.
+
 ## Usage
 
 Ansible runs from a project-local venv; galaxy roles and collections
@@ -35,8 +44,9 @@ Build a package in a clean chroot for a given series:
 
     sbuild -d stonking
 
-Identity, snaps, and Launchpad settings live in
-`group_vars/all.yml`.
+Identity and Launchpad settings live in `group_vars/all.yml`;
+required packages and snaps are declared in
+`host_vars/localhost.yml`.
 
 ## Signing
 
