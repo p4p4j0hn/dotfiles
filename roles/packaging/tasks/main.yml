@@ -8,6 +8,8 @@
       - lintian
       - sbuild
       - mmdebstrap
+      - uidmap
+      - debian-archive-keyring
       - autopkgtest
       - ubuntu-dev-tools
       - quilt
@@ -19,6 +21,7 @@
       - pcscd
       - libccid
     state: present
+    install_recommends: false
 
 - name: Configure sbuildrc
   ansible.builtin.template:

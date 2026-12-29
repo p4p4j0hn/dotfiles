@@ -28,6 +28,7 @@
       - qemu-system-x86
       - ansible
     state: present
+    install_recommends: false
 
 - name: Ensure config directories exist
   ansible.builtin.file:

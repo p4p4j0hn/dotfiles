@@ -24,12 +24,14 @@
       - nextcloud-desktop
       - fonts-hack
     state: present
+    install_recommends: false
 
 - name: Install snaps
   community.general.snap:
     name: "{{ item.name }}"
     classic: "{{ item.classic | default(false) }}"
     state: present
+    install_recommends: false
   loop: "{{ laptop_snaps }}"
 
 - name: XDG user directories

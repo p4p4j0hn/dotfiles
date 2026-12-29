@@ -21,3 +21,4 @@
       - openssh-client
       - python3-venv
     state: present
+    install_recommends: false
