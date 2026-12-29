@@ -49,13 +49,10 @@
   become: false
 
 - name: Global gitignore
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: gitignore.j2
     dest: "{{ user_home }}/.config/git/gitignore"
     mode: "0644"
-    content: |
-      .cache/
-      .vscode
-      **/*.swp
   become: false
 
 - name: Git configuration (home-manager programs.git)
@@ -79,63 +76,43 @@
   become: false
 
 - name: GPG configuration (home-manager programs.gpg)
-  ansible.builtin.copy:
-    src: gpg.conf
+  ansible.builtin.template:
+    src: gpg.conf.j2
     dest: "{{ user_home }}/.gnupg/gpg.conf"
     mode: "0600"
   become: false
 
 - name: scdaemon configuration
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: scdaemon.conf.j2
     dest: "{{ user_home }}/.gnupg/scdaemon.conf"
     mode: "0600"
-    content: |
-      disable-ccid
   become: false
 
 - name: GitHub CLI configuration
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: gh-config.yml.j2
     dest: "{{ user_home }}/.config/gh/config.yml"
     mode: "0644"
-    content: |
-      git_protocol: ssh
-      hosts:
-        github.com:
-          git_protocol: ssh
-          user: p4p4j0hn
   become: false
 
 - name: Lazygit configuration
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: lazygit-config.yml.j2
     dest: "{{ user_home }}/.config/lazygit/config.yml"
     mode: "0644"
-    content: |
-      git:
-        autoFetch: false
-        autoRefresh: false
-        commit:
-          signOff: true
-      gui:
-        useHunkModeInStagingView: false
   become: false
 
 - name: Ghostty configuration
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: ghostty-config.j2
     dest: "{{ user_home }}/.config/ghostty/config"
     mode: "0644"
-    content: |
-      theme = light:Adwaita,dark:Adwaita Dark
-      font-family = Hack Nerd Font Mono
-      shell-integration-features = no-cursor,ssh-env,ssh-terminfo
-      cursor-style = block
-      cursor-style-blink = true
-      keybind = ctrl+shift+r=reset
-      maximize = false
   become: false
 
 - name: WirePlumber Dell WD19 dock rules (defiant.nix)
-  ansible.builtin.copy:
-    src: 50-wd19-dock-hifi.conf
+  ansible.builtin.template:
+    src: 50-wd19-dock-hifi.conf.j2
     dest: "{{ user_home }}/.config/wireplumber/wireplumber.conf.d/50-wd19-dock-hifi.conf"
     mode: "0644"
   become: false

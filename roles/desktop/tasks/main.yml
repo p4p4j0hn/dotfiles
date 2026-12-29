@@ -20,18 +20,10 @@
   loop: "{{ laptop_snaps }}"
 
 - name: XDG user directories
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: user-dirs.dirs.j2
     dest: "{{ user_home }}/.config/user-dirs.dirs"
     mode: "0644"
-    content: |
-      XDG_DESKTOP_DIR="$HOME/Desktop"
-      XDG_DOCUMENTS_DIR="$HOME/Nextcloud/Documents"
-      XDG_MUSIC_DIR="$HOME/Music"
-      XDG_PICTURES_DIR="$HOME/Pictures"
-      XDG_PUBLICSHARE_DIR="$HOME/Public"
-      XDG_TEMPLATES_DIR="$HOME/Templates"
-      XDG_VIDEOS_DIR="$HOME/Videos"
-      XDG_PROJECTS_DIR="$HOME/src"
   become: false
 
 - name: Ensure user systemd directory exists
