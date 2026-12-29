@@ -13,29 +13,3 @@ deb_email: "john@schmidthaus.rocks"
 launchpad_username: "p4p4j0hn"
 launchpad_ppa: ""
 
-# Snaps to install on the laptop.
-laptop_snaps:
-  - name: workshop
-  - name: lxd
-  - name: snapcraft
-    classic: true
-  - name: gh
-    classic: true
-  - name: just
-    classic: true
-  - name: ppa-dev-tools
-  - name: git-ubuntu
-    classic: true
-  - name: ghostty
-    classic: true
-  - name: bitwarden
-  - name: calibre
-  - name: mumble
-  - name: prismlauncher-alpo
-  - name: steam
-  - name: chromium
-
-snap_connections:
-  - calibre:mount-observe
-  - calibre:raw-usb
-  - calibre:removable-media

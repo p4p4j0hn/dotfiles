@@ -1,27 +1,7 @@
 ---
 - name: Install Debian/Ubuntu packaging tools
   ansible.builtin.apt:
-    name:
-      - devscripts
-      - debhelper
-      - dh-make
-      - git-buildpackage
-      - pastebinit
-      - lintian
-      - sbuild
-      - mmdebstrap
-      - uidmap
-      - debian-archive-keyring
-      - autopkgtest
-      - ubuntu-dev-tools
-      - quilt
-      - fakeroot
-      - dput-ng
-      - gnupg2
-      - pinentry-curses
-      - scdaemon
-      - pcscd
-      - libccid
+    name: "{{ packaging_packages }}"
     state: present
     install_recommends: false
 

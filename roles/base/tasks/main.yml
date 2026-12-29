@@ -6,12 +6,6 @@
 
 - name: Install base tools
   ansible.builtin.apt:
-    name:
-      - git
-      - curl
-      - ca-certificates
-      - gnupg
-      - openssh-client
-      - python3-venv
+    name: "{{ base_packages }}"
     state: present
     install_recommends: false

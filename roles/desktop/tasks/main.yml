@@ -7,12 +7,7 @@
 # No flatpak, kleopatra, or qtpass (John, Dec 28 2026).
 - name: Install desktop packages
   ansible.builtin.apt:
-    name:
-      - virt-viewer
-      - evolution
-      - keyd
-      - nextcloud-desktop
-      - vim
+    name: "{{ desktop_packages }}"
     state: present
     install_recommends: false
 
