@@ -4,6 +4,12 @@
     update_cache: true
     cache_valid_time: 3600
 
+- name: Add personal Launchpad PPA
+  ansible.builtin.apt_repository:
+    repo: "{{ launchpad_ppa }}"
+    state: present
+  when: launchpad_ppa | length > 0
+
 - name: Install base tools
   ansible.builtin.apt:
     name: "{{ base_packages }}"
