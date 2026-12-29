@@ -1,0 +1,47 @@
+---
+# Translated from home-manager/john/desktop.nix. Packages with no apt
+# equivalent (prismlauncher, nextcloud-talk-desktop, sparrow, beeper,
+# vw-pass-sync, yubikey-touch-detector) are listed in README as manual
+# installs; beeper comes from your own snap. virt-viewer is the deb
+# package, no snap (John, Dec 29 2026).
+# No flatpak, kleopatra, or qtpass (John, Dec 28 2026).
+- name: Install desktop packages
+  ansible.builtin.apt:
+    name: "{{ desktop_packages }}"
+    state: present
+    install_recommends: false
+
+- name: Install snaps
+  community.general.snap:
+    name: "{{ item.name }}"
+    classic: "{{ item.classic | default(false) }}"
+    state: present
+  loop: "{{ laptop_snaps }}"
+
+- name: XDG user directories
+  ansible.builtin.template:
+    src: user-dirs.dirs.j2
+    dest: "{{ user_home }}/.config/user-dirs.dirs"
+    mode: "0644"
+  become: false
+
+- name: Ensure user systemd directory exists
+  ansible.builtin.file:
+    path: "{{ user_home }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+  become: false
+
+
+- name: keyd configuration
+  ansible.builtin.template:
+    src: keyd-default.conf.j2
+    dest: /etc/keyd/default.conf
+    mode: "0644"
+  notify: Restart keyd
+
+- name: Enable keyd service
+  ansible.builtin.systemd_service:
+    name: keyd
+    enabled: true
+    state: started

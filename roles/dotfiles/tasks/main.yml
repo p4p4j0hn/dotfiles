@@ -1,0 +1,124 @@
+---
+# Translated from home-manager/john/{cli,dev,defiant}.nix in schmidthaus.
+# Secrets (sops), opencode-nix, hermes-agent, COSMIC theme sync, and
+# guitarix session are intentionally not translated; see README.
+
+- name: Ensure config directories exist
+  ansible.builtin.file:
+    path: "{{ user_home }}/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - .config/git
+    - .config/gh
+    - .config/lazygit
+    - .config/ghostty
+    - .config/wireplumber/wireplumber.conf.d
+    - .local/bin
+  become: false
+
+- name: GnuPG directory
+  ansible.builtin.file:
+    path: "{{ user_home }}/.gnupg"
+    state: directory
+    mode: "0700"
+  become: false
+
+- name: Bash configuration (home-manager programs.bash + integrations)
+  ansible.builtin.blockinfile:
+    path: "{{ user_home }}/.bashrc"
+    marker: "# {mark} ANSIBLE MANAGED: home-manager translation"
+    block: |
+      export PATH="$HOME/.local/bin:$PATH"
+      export HISTTIMEFORMAT="%F %T "
+      export PROMPT_COMMAND="history -a"
+      export HISTSIZE=100000
+      export HISTFILESIZE=1000000
+      export HISTCONTROL=ignoreboth
+      export HISTIGNORE="ls:bg:fg:history:pass:cd:z:exit"
+      shopt -s histappend extglob globstar checkjobs cmdhist checkwinsize
+      command -v bat >/dev/null && alias cat="bat --pager=none --style=plain"
+      alias insecssh='ssh -o "StrictHostKeyChecking=no" -o "UserKnownHostsFile=/dev/null"'
+      function gsc() {
+        if [[ -n $1 ]]; then
+          git -C $1 reset --hard HEAD
+          git -C $1 clean -xdff
+        else
+          git reset --hard HEAD
+          git clean -xdff
+        fi
+      }
+      command -v atuin >/dev/null && eval "$(atuin init bash --disable-up-arrow)"
+      command -v eza >/dev/null && alias ls="eza --group-directories-first --header --git --icons=auto"
+      command -v zoxide >/dev/null && eval "$(zoxide init bash)"
+      command -v direnv >/dev/null && eval "$(direnv hook bash)"
+  become: false
+
+- name: Global gitignore
+  ansible.builtin.template:
+    src: gitignore.j2
+    dest: "{{ user_home }}/.config/git/gitignore"
+    mode: "0644"
+  become: false
+
+- name: Git configuration (home-manager programs.git)
+  community.general.git_config:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    scope: global
+  loop:
+    - { name: user.name, value: "{{ deb_fullname }}" }
+    - { name: user.email, value: "{{ deb_email }}" }
+    - { name: user.signingKey, value: "1972A1A7296A2156" }
+    - { name: commit.gpgSign, value: "true" }
+    - { name: tag.gpgSign, value: "true" }
+    - { name: gpg.format, value: openpgp }
+    - { name: gpg.program, value: /usr/bin/gpg }
+    - { name: core.excludesFile, value: "{{ user_home }}/.config/git/gitignore" }
+    - { name: init.defaultBranch, value: main }
+    - { name: push.autoSetupRemote, value: "true" }
+    - { name: submodule.recurse, value: "true" }
+  become: false
+
+- name: GPG configuration (home-manager programs.gpg)
+  ansible.builtin.template:
+    src: gpg.conf.j2
+    dest: "{{ user_home }}/.gnupg/gpg.conf"
+    mode: "0600"
+  become: false
+
+- name: scdaemon configuration
+  ansible.builtin.template:
+    src: scdaemon.conf.j2
+    dest: "{{ user_home }}/.gnupg/scdaemon.conf"
+    mode: "0600"
+  become: false
+
+- name: GitHub CLI settings (gh owns its config file)
+  ansible.builtin.command: "{{ item }}"
+  loop:
+    - gh config set git_protocol ssh
+    - gh alias set co 'pr checkout' --clobber
+  changed_when: false
+  become: false
+
+- name: Lazygit configuration
+  ansible.builtin.template:
+    src: lazygit-config.yml.j2
+    dest: "{{ user_home }}/.config/lazygit/config.yml"
+    mode: "0644"
+  become: false
+
+- name: Ghostty configuration
+  ansible.builtin.template:
+    src: ghostty-config.j2
+    dest: "{{ user_home }}/.config/ghostty/config"
+    mode: "0644"
+  become: false
+
+- name: WirePlumber Dell WD19 dock rules (defiant.nix)
+  ansible.builtin.template:
+    src: 50-wd19-dock-hifi.conf.j2
+    dest: "{{ user_home }}/.config/wireplumber/wireplumber.conf.d/50-wd19-dock-hifi.conf"
+    mode: "0644"
+  become: false

@@ -1,0 +1,13 @@
+# {{ ansible_managed }}
+$maintainer_name = '{{ deb_fullname }} <{{ deb_email }}>';
+$key_id = '{{ deb_email }}';
+$distribution = 'stonking';
+$chroot_mode = 'unshare';
+$build_arch_all = 1;
+$build_source = 1;
+$run_lintian = 1;
+$lintian_opts = ['-i', '-I', '--pedantic'];
+$purge_build_directory = 'successful';
+$purge_session = 'successful';
+$purge_build_deps = 'successful';
+1;

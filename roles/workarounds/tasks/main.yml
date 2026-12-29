@@ -1,0 +1,16 @@
+---
+# LP #2166502: snapd does not symlink the ubuntu/ module subtree from
+# the kernel snap, so ZFS cannot be loaded by modprobe. Remove this
+# role once snapd ships the fix.
+# https://github.com/p4p4j0hn/kernel-snap-ubuntu-modules
+- name: Check whether kernel-snap-ubuntu-modules is installed
+  ansible.builtin.command: dpkg -s kernel-snap-ubuntu-modules
+  register: ksum_check
+  changed_when: false
+  failed_when: false
+
+- name: Report workaround status
+  ansible.builtin.debug:
+    msg: >-
+      kernel-snap-ubuntu-modules is
+      {{ 'installed' if ksum_check.rc == 0 else 'NOT installed - see https://github.com/p4p4j0hn/kernel-snap-ubuntu-modules' }}

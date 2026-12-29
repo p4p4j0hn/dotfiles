@@ -1,65 +1,73 @@
-# p4p4j0hn/dotfiles
+# dotfiles
 
-p4p4j0hn's dotfiles using [myrepos][] and [vcsh][].
+Ansible playbook to set up my laptop (defiant, Ubuntu): general
+development, Debian/Ubuntu packaging for local builds and Launchpad,
+and dotfiles. Replaces the old vcsh/myrepos setup, whose branches
+remain in this repo for reference.
 
-For a detailed explanation see:
-[_Conquer your dotfiles with VCSH and MR_][blog-post].
+## Roles
 
-[myrepos]: https://myrepos.branchable.com/
-[vcsh]: https://github.com/RichiH/vcsh
-[blog-post]: https://germano.dev/dotfiles/
+- `base` - apt cache, common CLI tools, build-essential
+- `packaging` - devscripts, debhelper, lintian, sbuild (unshare backend),
+  ubuntu-dev-tools, dput-ng; `~/.sbuildrc`,
+  DEBFULLNAME/DEBEMAIL; builds run in sbuild's unshare backend,
+  which creates isolated chroots on demand with mmdebstrap
+- `desktop` - Firefox, GNOME Tweaks, snaps (Workshop, LXD, Snapcraft,
+  gh and just with classic confinement)
+- `workarounds` - machine-specific fixes, currently the
+  kernel-snap-ubuntu-modules check for LP #2166502
+- `dotfiles` - home-manager translation: bash (history, aliases, gsc,
+  atuin/eza/zoxide/direnv), git with GPG signing, gpg.conf/scdaemon,
+  gh, lazygit, ghostty, WirePlumber WD19 dock rules, CLI tools
 
-## Structure of the repository
+## Usage
 
-- `main` branch for README and stuff that won't end up in your `$HOME`.
-- `mr` branch for the configuration of myrepos.
-- all other branches for your applications and their dotfiles.
+Ansible runs from a project-local venv; galaxy roles and collections
+install into the project, not the home directory. Local roles and
+collections in `roles/` and `collections/` take precedence over galaxy
+content in `galaxy_roles/` and `galaxy_collections/`.
 
-## Structure of the `mr` branch
+    just setup   # create .venv, install ansible and galaxy content
+    just check   # dry run with diffs
+    just apply   # apply the playbook
 
-```plain
-.
-├── .config
-│   └── mr
-│       ├── available.d
-│       │   └── mr.vcsh
-│       └── config.d
-│           └── mr.vcsh -> ../available.d/mr.vcsh
-└── .mrconfig
-```
+Build a package in a clean chroot for a given series:
 
-The contents of this branch can be summarized as follows:
+    sbuild -d stonking
 
-- `.mrconfig`: the entrypoint configuration file for mr,
-- `.config/mr/available.d/`: repository definitions for your applications,
-- `.config/mr/config.d/`: repository definitions active in the current system.
-  Contains symlinks to `available.d/`.
+Identity, snaps, and Launchpad settings live in
+`group_vars/all.yml`.
 
-## How to add a new application
+## Signing
 
-1. Add a repository definition to `./config/mr/available.d/` in the `mr` branch.
-2. Symlink it to `config.d` if you want it to be activated by default.
-3. Create a new branch with `git checkout -b your_app init`.
-4. Add your dotfiles
-5. Push
+Package signing uses the GPG key for the email in `group_vars/all.yml`.
+Import or generate it manually; keys are not managed by this playbook.
+For Launchpad, the key must be uploaded to Launchpad and the SSH key
+registered there for `dput` uploads.
 
-## How to use on a new system
+## Not yet carried over
 
-Clone the mr branch with vcsh:
+Mail (neomutt/isync/msmtp/notmuch) and audio (ardour, guitarix)
+setups from the old vcsh branches will be reworked later. nvim and
+tmux configs still live on their vcsh branches.
 
-```bash
-vcsh clone -b mr https://github.com/p4p4j0hn/dotfiles mr
-```
+## Home-manager translation notes
 
-Enable/disable the repository definitions that you want on the system:
+Translated from `home-manager/john/{cli,desktop,dev,defiant}.nix` in
+schmidthaus. Not translated, by design or because there is no apt
+equivalent:
 
-```bash
-cd .config/mr
-ln -s ../available.d/i3.vcsh config.d/
-```
+- sops secrets and the wrappers that consume them (gitea-mcp,
+  opentofu-with-secrets, agent SSH key)
+- opencode-nix and hermes-agent
+- COSMIC GTK theme sync and GCR prompter theme (GNOME on defiant now)
+- guitarix session service
+- Packages to install manually or via snap: prismlauncher,
+  nextcloud-talk-desktop, sparrow, vw-pass-sync, yubikey-touch-detector,
+  beeper (own snap), reaper
+- Chromium uBlock Origin extension: install from the web store, or via
+  managed policy JSON if you want it enforced
+- atuin daemon: enable with `systemctl --user enable --now atuin` if
+  you want the daemon; shell integration works without it
 
-Checkout everything with mr:
-
-```bash
-mr checkout
-```
+No flatpak, kleopatra, or qtpass, per John Dec 28, 2026.

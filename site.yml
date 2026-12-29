@@ -1,0 +1,11 @@
+---
+- name: Dotfiles
+  hosts: laptop
+  become: true
+  roles:
+    - base
+    - packaging
+    - desktop
+    - snap_interfaces
+    - workarounds
+    - dotfiles

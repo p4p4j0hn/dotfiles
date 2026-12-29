@@ -1,0 +1,64 @@
+---
+# Packages and snaps required on this host.
+base_packages:
+  - git
+  - curl
+  - ca-certificates
+  - gnupg
+  - openssh-client
+  - python3-venv
+
+packaging_packages:
+  - devscripts
+  - debhelper
+  - dh-make
+  - git-buildpackage
+  - pastebinit
+  - lintian
+  - sbuild
+  - mmdebstrap
+  - uidmap
+  - debian-archive-keyring
+  - autopkgtest
+  - ubuntu-dev-tools
+  - quilt
+  - fakeroot
+  - dput-ng
+  - gnupg2
+  - pinentry-curses
+  - scdaemon
+  - pcscd
+  - libccid
+
+desktop_packages:
+  - virt-viewer
+  - evolution
+  - keyd
+  - nextcloud-desktop
+  - vim
+
+laptop_snaps:
+  - name: workshop
+  - name: lxd
+  - name: snapcraft
+    classic: true
+  - name: gh
+    classic: true
+  - name: just
+    classic: true
+  - name: ppa-dev-tools
+  - name: git-ubuntu
+    classic: true
+  - name: ghostty
+    classic: true
+  - name: bitwarden
+  - name: calibre
+  - name: mumble
+  - name: prismlauncher-alpo
+  - name: steam
+  - name: chromium
+
+snap_connections:
+  - calibre:mount-observe
+  - calibre:raw-usb
+  - calibre:removable-media

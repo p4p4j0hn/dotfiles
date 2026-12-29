@@ -1,1 +1,4 @@
-.envrc
+*.retry
+.venv/
+galaxy_roles/
+galaxy_collections/

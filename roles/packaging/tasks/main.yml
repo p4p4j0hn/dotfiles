@@ -1,0 +1,23 @@
+---
+- name: Install Debian/Ubuntu packaging tools
+  ansible.builtin.apt:
+    name: "{{ packaging_packages }}"
+    state: present
+    install_recommends: false
+
+- name: Configure sbuildrc
+  ansible.builtin.template:
+    src: sbuildrc.j2
+    dest: "{{ user_home }}/.sbuildrc"
+    owner: "{{ user_name }}"
+    mode: "0644"
+  become: false
+
+- name: Set DEBFULLNAME and DEBEMAIL in bashrc
+  ansible.builtin.blockinfile:
+    path: "{{ user_home }}/.bashrc"
+    marker: "# {mark} ANSIBLE MANAGED: debian identity"
+    block: |
+      export DEBFULLNAME="{{ deb_fullname }}"
+      export DEBEMAIL="{{ deb_email }}"
+  become: false
