@@ -1,9 +1,8 @@
 # dotfiles
 
-Ansible playbook to set up my laptop (defiant, Ubuntu): general
-development, Debian/Ubuntu packaging for local builds and Launchpad,
-and dotfiles. Replaces the old vcsh/myrepos setup, whose branches
-remain in this repo for reference.
+Ansible playbook for my Ubuntu laptop: debs, snaps, and dotfiles.
+Replaces the old vcsh/myrepos setup, whose branches remain in this
+repo for reference.
 
 ## Roles
 
