@@ -3,6 +3,7 @@ default:
 
 # Create the venv and install ansible plus galaxy content
 setup:
+    python3 -c 'import ensurepip' 2>/dev/null || sudo apt install -y python3-venv
     python3 -m venv .venv
     .venv/bin/pip install --upgrade pip -r requirements.txt
     .venv/bin/ansible-galaxy collection install -r requirements.yml -p galaxy_collections

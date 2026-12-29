@@ -19,4 +19,5 @@
       - ca-certificates
       - gnupg
       - openssh-client
+      - python3-venv
     state: present
