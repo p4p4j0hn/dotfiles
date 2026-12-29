@@ -26,3 +26,4 @@ laptop_snaps:
   - name: ppa-dev-tools
   - name: git-ubuntu
     classic: true
+  - name: ghostty
