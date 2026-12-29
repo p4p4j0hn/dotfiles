@@ -27,3 +27,4 @@ laptop_snaps:
   - name: git-ubuntu
     classic: true
   - name: ghostty
+  - name: chromium
