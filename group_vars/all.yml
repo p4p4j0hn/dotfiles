@@ -23,3 +23,6 @@ laptop_snaps:
     classic: true
   - name: just
     classic: true
+  - name: ppa-dev-tools
+  - name: git-ubuntu
+    classic: true

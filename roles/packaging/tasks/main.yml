@@ -5,6 +5,8 @@
       - devscripts
       - debhelper
       - dh-make
+      - git-buildpackage
+      - pastebinit
       - lintian
       - sbuild
       - mmdebstrap
