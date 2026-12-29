@@ -6,5 +6,6 @@
     - base
     - packaging
     - desktop
+    - snap_interfaces
     - workarounds
     - dotfiles

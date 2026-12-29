@@ -27,4 +27,14 @@ laptop_snaps:
   - name: git-ubuntu
     classic: true
   - name: ghostty
+    classic: true
+  - name: bitwarden
+  - name: calibre
+  - name: mumble
+  - name: prismlauncher-alpo
+  - name: steam
   - name: chromium
+
+snap_connections:
+  - calibre:raw-usb
+  - calibre:removable-media

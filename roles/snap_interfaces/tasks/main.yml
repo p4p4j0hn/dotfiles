@@ -1,0 +1,7 @@
+---
+# Connect snap interfaces that do not auto-connect.
+# Entries come from snap_connections in group_vars/all.yml.
+- name: Connect snap interfaces
+  ansible.builtin.command: "snap connect {{ item }}"
+  loop: "{{ snap_connections }}"
+  changed_when: false
