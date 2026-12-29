@@ -89,13 +89,6 @@
     mode: "0600"
   become: false
 
-- name: GitHub CLI configuration
-  ansible.builtin.template:
-    src: gh-config.yml.j2
-    dest: "{{ user_home }}/.config/gh/config.yml"
-    mode: "0644"
-  become: false
-
 - name: Lazygit configuration
   ansible.builtin.template:
     src: lazygit-config.yml.j2
