@@ -21,4 +21,6 @@
       export DEBFULLNAME="{{ deb_fullname }}"
       export DEBEMAIL="{{ deb_email }}"
       export GBP_EXPORT_DIR="$HOME/build"
+      export DEBSIGN_KEYID="9D34C49BD3AD4360094F5318729F6BE4A82641BC"
+      export PPA="ppa:p4p4j0hn/ppa"
   become: false
