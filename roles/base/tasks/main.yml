@@ -9,13 +9,6 @@
     name:
       - git
       - curl
-      - wget
-      - vim
-      - tmux
-      - htop
-      - ripgrep
-      - jq
-      - build-essential
       - ca-certificates
       - gnupg
       - openssh-client

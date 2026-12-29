@@ -64,7 +64,7 @@ equivalent:
 - guitarix session service
 - Packages to install manually or via snap: prismlauncher,
   nextcloud-talk-desktop, sparrow, vw-pass-sync, yubikey-touch-detector,
-  beeper (own snap), virt-viewer (own snap once published), reaper
+  beeper (own snap), reaper
 - Chromium uBlock Origin extension: install from the web store, or via
   managed policy JSON if you want it enforced
 - atuin daemon: enable with `systemctl --user enable --now atuin` if

@@ -3,33 +3,6 @@
 # Secrets (sops), opencode-nix, hermes-agent, COSMIC theme sync, and
 # guitarix session are intentionally not translated; see README.
 
-- name: Install CLI tools (home-manager cli.nix/dev.nix packages)
-  ansible.builtin.apt:
-    name:
-      - fzf
-      - openssl
-      - ripgrep
-      - sops
-      - bat
-      - eza
-      - zoxide
-      - atuin
-      - gh
-      - direnv
-      - lazygit
-      - git-crypt
-      - actionlint
-      - jq
-      - python3
-      - ninja-build
-      - gcc
-      - lua5.4
-      - nodejs
-      - qemu-system-x86
-      - ansible
-    state: present
-    install_recommends: false
-
 - name: Ensure config directories exist
   ansible.builtin.file:
     path: "{{ user_home }}/{{ item }}"

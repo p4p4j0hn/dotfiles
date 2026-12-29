@@ -2,27 +2,13 @@
 # Translated from home-manager/john/desktop.nix. Packages with no apt
 # equivalent (prismlauncher, nextcloud-talk-desktop, sparrow, beeper,
 # vw-pass-sync, yubikey-touch-detector) are listed in README as manual
-# installs; beeper and virt-viewer come from your own snaps.
+# installs; beeper comes from your own snap. virt-viewer is the deb
+# package, no snap (John, Dec 29 2026).
 # No flatpak, kleopatra, or qtpass (John, Dec 28 2026).
 - name: Install desktop packages
   ansible.builtin.apt:
     name:
-      - firefox
-      - gnome-tweaks
-      - chromium-browser
-      - cosign
-      - yubikey-manager
-      - bitwarden-cli
-      - popsicle
-      - wl-clipboard
-      - evolution
-      - libreoffice
-      - age-plugin-yubikey
-      - libnotify-bin
-      - pass
-      - kdeconnect
-      - nextcloud-desktop
-      - fonts-hack
+      - virt-viewer
     state: present
     install_recommends: false
 
