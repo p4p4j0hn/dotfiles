@@ -8,4 +8,5 @@
     - desktop
     - snap_interfaces
     - workarounds
+    - nix
     - dotfiles
