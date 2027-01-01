@@ -6,10 +6,13 @@ nix_extra_substituters:
   - https://devenv.cachix.org
   - https://nix-community.cachix.org
   - https://colmena.cachix.org
+  # sops-nix (Mic92) publishes to his own cache, not Cachix.
+  - https://cache.thalheim.io
 nix_extra_trusted_public_keys:
   - devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
   - nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
   - colmena.cachix.org-1:7BzpDnjjH8ki2CT3f6GdOk7QAzPOl+1t3LvTLXqYcSg=
+  - cache.thalheim.io-1:R7msbosLEZKrxk/lKxf9BTjOOH7Ax3H0Qj0/6wiHOgc=
 
 # Flakes installed into the user profile. devenv comes from its own
 # flake so the devenv Cachix cache substitutes it; nixpkgs#devenv is
