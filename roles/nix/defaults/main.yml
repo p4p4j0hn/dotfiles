@@ -20,8 +20,3 @@ nix_extra_trusted_public_keys:
 nix_profile_flakes:
   - github:cachix/devenv
 
-# Locales to generate so nixpkgs bash does not warn about
-# LC_CTYPE/LC_COLLATE in the devenv shell.
-nix_locales:
-  - en_GB.UTF-8
-  - en_CA.UTF-8

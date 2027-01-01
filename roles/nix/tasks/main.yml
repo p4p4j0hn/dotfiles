@@ -8,17 +8,9 @@
     name:
       - curl
       - xz-utils
-      - locales
     state: present
     install_recommends: false
 
-# The devenv shell inherits the host locale; bash from nixpkgs
-# warns on every prompt if it was never generated on Ubuntu.
-- name: Generate locales used by the shell
-  community.general.locale_gen:
-    name: "{{ item }}"
-    state: present
-  loop: "{{ nix_locales }}"
 
 - name: Check for existing Nix install
   ansible.builtin.stat:
