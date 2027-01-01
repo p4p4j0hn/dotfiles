@@ -37,7 +37,6 @@
     mode: "0644"
     content: |
       # Managed by Ansible (dotfiles nix role).
-      experimental-features = nix-command flakes
       trusted-users = root {{ user_name }}
       extra-substituters = {{ nix_extra_substituters | join(' ') }}
       extra-trusted-public-keys = {{ nix_extra_trusted_public_keys | join(' ') }}
