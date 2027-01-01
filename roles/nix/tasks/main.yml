@@ -1,0 +1,66 @@
+---
+# Nix (multi-user/daemon install) on Ubuntu, replacing the
+# schmidthaus Workshop container: devenv shell runs natively so
+# YubiKey, gpg-agent, and ssh-agent need no forwarding plumbing.
+
+- name: Install Nix installer prerequisites
+  ansible.builtin.apt:
+    name:
+      - curl
+      - xz-utils
+    state: present
+    install_recommends: false
+
+- name: Check for existing Nix install
+  ansible.builtin.stat:
+    path: /nix/var/nix/profiles/default/bin/nix
+  register: nix_binary
+
+- name: Download Nix installer
+  ansible.builtin.get_url:
+    url: https://nixos.org/nix/install
+    dest: /tmp/nix-install
+    mode: "0755"
+  when: not nix_binary.stat.exists
+
+- name: Install Nix (multi-user daemon)
+  ansible.builtin.command: /tmp/nix-install --daemon --yes
+  args:
+    creates: /nix/var/nix/profiles/default/bin/nix
+  when: not nix_binary.stat.exists
+
+- name: Configure /etc/nix/nix.conf
+  ansible.builtin.copy:
+    dest: /etc/nix/nix.conf
+    mode: "0644"
+    content: |
+      # Managed by Ansible (dotfiles nix role).
+      experimental-features = nix-command flakes
+      trusted-users = root {{ user_name }}
+      extra-substituters = {{ nix_extra_substituters | join(' ') }}
+      extra-trusted-public-keys = {{ nix_extra_trusted_public_keys | join(' ') }}
+  register: nix_conf
+
+- name: Restart nix-daemon after config change
+  ansible.builtin.systemd_service:
+    name: nix-daemon.service
+    state: restarted
+  when: nix_conf.changed
+
+- name: Enable nix-daemon
+  ansible.builtin.systemd_service:
+    name: nix-daemon.socket
+    enabled: true
+    state: started
+
+- name: Install profile flakes
+  ansible.builtin.command: >-
+    /nix/var/nix/profiles/default/bin/nix profile install
+    --accept-flake-config {{ item }}
+  loop: "{{ nix_profile_flakes }}"
+  become: false
+  register: nix_profile_install
+  changed_when: "'installing' in nix_profile_install.stderr"
+  failed_when:
+    - nix_profile_install.rc != 0
+    - "'already installed' not in nix_profile_install.stderr"
