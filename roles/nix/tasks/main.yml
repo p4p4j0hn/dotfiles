@@ -16,22 +16,24 @@
     path: /nix/var/nix/profiles/default/bin/nix
   register: nix_binary
 
-- name: Download Nix installer
+- name: Download Determinate Nix installer
   ansible.builtin.get_url:
-    url: https://nixos.org/nix/install
+    url: https://install.determinate.systems/nix
     dest: /tmp/nix-install
     mode: "0755"
   when: not nix_binary.stat.exists
 
-- name: Install Nix (multi-user daemon)
-  ansible.builtin.command: /tmp/nix-install --daemon --yes
+- name: Install Nix (Determinate installer, multi-user daemon)
+  ansible.builtin.command: /tmp/nix-install install --no-confirm
   args:
     creates: /nix/var/nix/profiles/default/bin/nix
   when: not nix_binary.stat.exists
 
-- name: Configure /etc/nix/nix.conf
+# The Determinate installer owns /etc/nix/nix.conf and includes
+# nix.custom.conf for local settings; manage that file instead.
+- name: Configure /etc/nix/nix.custom.conf
   ansible.builtin.copy:
-    dest: /etc/nix/nix.conf
+    dest: /etc/nix/nix.custom.conf
     mode: "0644"
     content: |
       # Managed by Ansible (dotfiles nix role).
